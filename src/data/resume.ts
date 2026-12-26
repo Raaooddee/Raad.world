@@ -140,8 +140,8 @@ export const education: EducationEntry[] = [
 ];
 
 export const skills: Record<string, string[]> = {
-  "Programming": ["Python", "Java", "C", "C++", "R"],
-  "Web": ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS"],
-  "AI / Data": ["PyTorch", "Pydantic", "Databricks", "Azure", "FastAPI", "REST APIs", "Docker", "Bruno"],
-  "Technical": ["Data Structures", "Algorithms", "OOP", "IT Troubleshooting"],
+  "Languages": ["Python", "Java", "C++", "C", "TypeScript", "JavaScript", "SQL", "R", "PowerShell"],
+  "AI, data and cloud": ["PyTorch", "Databricks", "Azure", "Docker", "PostgreSQL", "Supabase", "REST APIs", "Vercel", "Git/GitHub"],
+  "Web and frameworks": ["FastAPI", "Pydantic", "React", "Next.js", "Node.js", "Tailwind CSS", "HTML/CSS"],
+  "Systems and IT": ["Active Directory", "Windows/macOS administration", "VPN and networking", "Linux/CLI"],
 };

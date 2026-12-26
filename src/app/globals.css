@@ -1,162 +1,102 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="light"] {
-  --bg: #f5f0ea;
-  --bg-elevated: #ede7e0;
-  --bg-card: #faf7f3;
-  --border: #ddd6cc;
-  --text: #1a1a1a;
-  --text-muted: #6b6560;
-  --text-subtle: #b5ada5;
-  --accent: #3b82f6;
-  --accent-2: #06b6d4;
-  --glow: rgba(59, 130, 246, 0.12);
-  --nav-bg: rgba(245, 240, 234, 0.85);
-  --gradient-from: #2563eb;
-  --gradient-to: #0891b2;
-  --hero-glow-1: rgba(59, 130, 246, 0.07);
-  --hero-glow-2: rgba(6, 182, 212, 0.05);
-  --hero-glow-3: rgba(59, 130, 246, 0.04);
-  --timeline-line: #ddd6cc;
+/* Red, white and navy: Arsenal's colours, and close to Wisconsin's red. */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --line: #d5dae3;
+  --text: #10182b;
+  --muted: #485269;
+  --accent: #c0092b;
+  --on-accent: #ffffff;
 }
 
 [data-theme="dark"] {
-  --bg: #09090b;
-  --bg-elevated: #111113;
-  --bg-card: #141416;
-  --border: #1e1e22;
-  --text: #fafafa;
-  --text-muted: #a1a1aa;
-  --text-subtle: #3f3f46;
-  --accent: #3b82f6;
-  --accent-2: #06b6d4;
-  --glow: rgba(59, 130, 246, 0.18);
-  --nav-bg: rgba(9, 9, 11, 0.85);
-  --gradient-from: #60a5fa;
-  --gradient-to: #22d3ee;
-  --hero-glow-1: rgba(59, 130, 246, 0.1);
-  --hero-glow-2: rgba(6, 182, 212, 0.07);
-  --hero-glow-3: rgba(59, 130, 246, 0.05);
-  --timeline-line: #27272a;
+  color-scheme: dark;
+  --bg: #0d1424;
+  --surface: #151e33;
+  --line: #2c3854;
+  --text: #eef1f7;
+  --muted: #aeb8cb;
+  --accent: #ff7c8c;
+  --on-accent: #0d1424;
 }
 
 @theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --font-sans: var(--font-outfit);
-  --font-mono: var(--font-mono);
-}
-
-html, body {
-  overflow-x: hidden;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Film grain overlay */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
+h1,
+h2,
+.wide {
+  font-stretch: 118%;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Blob animations */
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.08); }
-  66% { transform: translate(-20px, 20px) scale(0.92); }
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
-.animate-blob { animation: blob 10s ease-in-out infinite; }
-.animate-blob-delay-2 { animation: blob 10s ease-in-out infinite 3s; }
-.animate-blob-delay-4 { animation: blob 10s ease-in-out infinite 6s; }
-
-/* Aurora drift */
-@keyframes aurora-drift-1 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(4%, -3%) rotate(2deg); }
-  66% { transform: translate(-3%, 2%) rotate(-1deg); }
-}
-@keyframes aurora-drift-2 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(-5%, 3%) rotate(-2deg); }
-  66% { transform: translate(3%, -2%) rotate(1deg); }
-}
-.aurora-1 { animation: aurora-drift-1 25s ease-in-out infinite; }
-.aurora-2 { animation: aurora-drift-2 30s ease-in-out infinite 3s; }
-.aurora-3 { animation: aurora-drift-2 28s ease-in-out infinite 8s; }
-.aurora-4 { animation: aurora-drift-1 22s ease-in-out infinite 5s; }
-
-/* Floating code fragments */
-@keyframes code-drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(20px, -30px) rotate(2deg); }
-  50% { transform: translate(-15px, 15px) rotate(-1deg); }
-  75% { transform: translate(25px, 20px) rotate(1deg); }
-}
-.code-float {
-  animation-name: code-drift;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  will-change: transform;
+.link:hover {
+  color: var(--accent);
 }
 
-/* Spinning photo ring */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-spin-slow { animation: spin-slow 6s linear infinite; }
-
-/* Animated gradient text */
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.animated-gradient-text {
-  background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to), var(--gradient-from));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 4s ease-in-out infinite;
+/* The toggle shows the theme you would switch to. */
+[data-theme="dark"] .icon-moon,
+:root:not([data-theme="dark"]) .icon-sun {
+  display: none;
 }
 
-/* Signature loading screen */
-.signature-loading {
-  transition: opacity 0.5s ease-out;
+.route {
+  stroke-dasharray: 1;
 }
-.signature-loading.signature-loading--exit {
-  opacity: 0;
-  pointer-events: none;
-}
-.signature-reveal span {
-  display: inline-block;
-  max-width: 100%;
-  clip-path: inset(0 100% 0 0);
-  animation: signature-write 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-}
-@keyframes signature-write {
-  to { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .route {
+    animation: draw-route 1.8s ease-out both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 50%;
+  }
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 }

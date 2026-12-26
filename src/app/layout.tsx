@@ -1,34 +1,36 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono, Dancing_Script } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
-import { SignatureLoading } from "@/components/SignatureLoading";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const dancingScript = Dancing_Script({
-  variable: "--font-signature",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const title = "Raad AlShaikh Hasan | AI and data";
+const description =
+  "Computer Science and Data Science student at UW-Madison. AI engineering at PwC Middle East, and projects including SmartTransit and PL Watch Party.";
 
 export const metadata: Metadata = {
-  title: "Raad AlShaikh Hasan | Projects & Portfolio",
-  description:
-    "Comp Sci and Data Science student at UW–Madison. Projects: GoodNeighbor, SmartTransit, Campus Navigator.",
+  metadataBase: new URL("https://www.itsraad.com"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    type: "profile",
+    images: [{ url: "/raad.png", width: 1011, height: 1024, alt: "Raad AlShaikh Hasan" }],
+  },
+  twitter: { card: "summary" },
 };
 
-export const viewport = { width: "device-width", initialScale: 1 };
+// Runs before paint so the page never flashes the wrong theme.
+const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()`;
 
 export default function RootLayout({
   children,
@@ -36,20 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=document.documentElement.getAttribute('data-theme');if(t){return;}var s=localStorage.getItem('theme');if(s){document.documentElement.setAttribute('data-theme',s);return;}document.documentElement.setAttribute('data-theme','dark');})();`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body
-        className={`${outfit.variable} ${jetbrainsMono.variable} ${dancingScript.variable} font-sans antialiased`}
-      >
-        <SignatureLoading />
-        {children}
-      </body>
+      <body className={`${archivo.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }
