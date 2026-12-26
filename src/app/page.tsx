@@ -211,7 +211,7 @@ export default function Home() {
               <div className="space-y-5 leading-relaxed text-[var(--text-muted)]">
                 <p>
                   I&apos;m Raad. CS and Data Science at UW&ndash;Madison,
-                  math minor, originally from Amman, Jordan. I like building
+                  originally from Amman, Jordan. I like building
                   things that actually help people, whether that&apos;s an
                   AI platform for a government ministry or a simple site that
                   helps you find a charity to donate to.

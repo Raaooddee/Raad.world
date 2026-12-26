@@ -20,6 +20,17 @@ export interface EducationEntry {
 
 export const experience: ExperienceEntry[] = [
   {
+    title: "Systems Administrator, Infrastructure & Automation",
+    org: "UW–Madison Division of Information Technology (DoIT)",
+    location: "Madison, WI (Remote)",
+    period: "November 2026 – Present",
+    logo: "/logos/wisc.png",
+    bullets: [
+      "Troubleshoot escalated Help Desk cases alongside full-time engineers on the team that runs servers behind campus business systems.",
+      "Automate system administration tasks with PowerShell, administer Active Directory accounts and groups, and monitor, maintain, and inventory server hardware and software.",
+    ],
+  },
+  {
     title: "Artificial Intelligence Engineer Intern",
     org: "PwC Middle East, Digital & Cyber",
     location: "Amman, Jordan",
@@ -35,12 +46,12 @@ export const experience: ExperienceEntry[] = [
     title: "Endpoint Systems Administrator",
     org: "UW School of Medicine and Public Health",
     location: "Madison, WI",
-    period: "February 2026 – Present",
+    period: "February 2026 – November 2026",
     logo: "/logos/wisc.png",
     bullets: [
-      "Triage and resolve ~20 Windows/macOS, network, and account tickets per week for 50+ researchers and staff; document 15+ repeat fixes in a shared knowledge base the rest of the team now works from.",
-      "Image and provision endpoints, administer accounts and group access in Active Directory, configure VPN and network access, and keep machines current through patching and backups.",
-      "Improve site accessibility and page performance with semantic HTML, alt text, and asset cleanup.",
+      "Triaged and resolved ~20 Windows/macOS, network, and account tickets per week for 50+ researchers and staff; documented 15+ repeat fixes in a shared knowledge base the rest of the team now works from.",
+      "Imaged and provisioned endpoints, administered accounts and group access in Active Directory, configured VPN and network access, and kept machines current through patching and backups.",
+      "Improved site accessibility and page performance with semantic HTML, alt text, and asset cleanup.",
     ],
   },
   {
@@ -106,7 +117,7 @@ export const experience: ExperienceEntry[] = [
 
 export const education: EducationEntry[] = [
   {
-    degree: "B.S. Computer Science, B.S. Data Science, B.S. Mathematics",
+    degree: "B.S. Computer Science, B.S. Data Science",
     school: "University of Wisconsin–Madison",
     period: "May 2028",
     highlights: ["3.5 GPA", "Dean's List: Fall 2025–2026"],
