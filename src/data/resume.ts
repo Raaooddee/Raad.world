@@ -43,7 +43,7 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    title: "Endpoint Systems Administrator",
+    title: "IT Support Assistant",
     org: "UW School of Medicine and Public Health",
     location: "Madison, WI",
     period: "February 2026 – November 2026",
