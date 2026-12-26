@@ -15,6 +15,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "information-gap",
+    title: "The Information Gap",
+    tagline: "How close can free data get to the betting market?",
+    period: "Dec 2026",
+    role: "Personal project",
+    description:
+      "Bookmakers are the best public football forecasters. This project predicts Premier League matches from free data alone, then measures how much of the market's edge it recovers and where it falls short.",
+    highlights: [
+      "Recovers 82% of the market's edge over 2,280 matches (95% interval 76% to 88%), and 62% on a locked final season run once (17% to 83%)",
+      "Finds that about 81% of the market's remaining lead is already there days before kickoff, so late team news isn't the main reason",
+      "Saves live forecasts before kickoff and never changes them, so anyone can check the record",
+    ],
+    links: [
+      { label: "Live site", href: "https://raaooddee.github.io/information-gap/" },
+      { label: "Code", href: "https://github.com/Raaooddee/information-gap" },
+    ],
+    skills: ["Python", "SQL", "DuckDB", "scikit-learn", "pandas", "NumPy", "GitHub Actions"],
+    image: "/information-gap-screenshot.png",
+  },
+  {
     id: "smarttransit",
     title: "SmartTransit",
     tagline: "A bus planner that tells you when to leave",
