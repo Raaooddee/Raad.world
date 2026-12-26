@@ -23,7 +23,7 @@ export const projects: Project[] = [
     description:
       "UW-Madison's Route 80 is hard to plan around. SmartTransit goes past arrival times to answer what students really ask: when should I leave, should I walk instead, how crowded will it be, and is the bus actually coming?",
     highlights: [
-      "Predicts crowding and the risk of a bus that never shows up",
+      "Estimates crowding and the risk of a bus that never shows up from live bus counts, class times, and weather",
       "Computes segment travel times from GTFS transit data and live Madison Metro positions",
       "Handles Route 80's circular loop by matching each live bus to the right stop sequence",
     ],
