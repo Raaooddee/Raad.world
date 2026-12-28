@@ -35,6 +35,26 @@ export const projects: Project[] = [
     image: "/information-gap-screenshot.png",
   },
   {
+    id: "unsaid",
+    title: "Unsaid",
+    tagline: "Finds what an AI-written medical note left out",
+    period: "Dec 2026",
+    role: "Personal project",
+    description:
+      "AI scribes write up doctor visits. A wrong fact is there on the page to catch, but a missing one is not. Unsaid reads the visit and the note, then points to lines that look missing. It's a research demo, not a medical device.",
+    highlights: [
+      "Runs two fine-tuned models entirely in the browser, so visit text never leaves the device",
+      "Catches 11.9% of omissions on a public benchmark at 8.0% false alarms, and shows where it fails",
+      "Tested a second version on 86 unseen visits under rules fixed in advance. Its practice gain disappeared, so the original stayed live",
+    ],
+    links: [
+      { label: "Live site", href: "https://unsaid-theta.vercel.app" },
+      { label: "Code", href: "https://github.com/Raaooddee/unsaid" },
+    ],
+    skills: ["Python", "PyTorch", "Hugging Face", "ModernBERT", "ONNX Runtime Web", "TypeScript", "Vite", "GitHub Actions"],
+    image: "/unsaid-screenshot.png",
+  },
+  {
     id: "smarttransit",
     title: "SmartTransit",
     tagline: "A bus planner that tells you when to leave",
