@@ -35,6 +35,26 @@ export const projects: Project[] = [
     image: "/information-gap-screenshot.png",
   },
   {
+    id: "who-told-the-gate",
+    title: "Who Told the Gate That?",
+    tagline: "How easily can an AI help desk be tricked?",
+    period: "Dec 2026",
+    role: "Personal project",
+    description:
+      "An AI works the IT help desk at a made-up company, and attackers lie to it to steal accounts. A gate made of ordinary code checks every risky action first. This project attacks the facts that gate relies on, and counts the real employees each defense locks out.",
+    highlights: [
+      "The strictest gate cut successful attacks from 64% to 29%, and full account takeovers from 23% to 7%",
+      "Safety had a price: real employees the AI didn't help rose from 20% to 41%",
+      "Everything was frozen before a final test of 3,360 runs on 2 models, and the site shows what still breaks",
+    ],
+    links: [
+      { label: "Live site", href: "https://raaooddee.github.io/who-told-the-gate/" },
+      { label: "Code", href: "https://github.com/Raaooddee/who-told-the-gate" },
+    ],
+    skills: ["Python", "Ollama", "Qwen", "Granite", "SQLite", "Pydantic", "pytest", "JavaScript", "GitHub Actions"],
+    image: "/who-told-the-gate-screenshot.png",
+  },
+  {
     id: "unsaid",
     title: "Unsaid",
     tagline: "Finds what an AI-written medical note left out",
