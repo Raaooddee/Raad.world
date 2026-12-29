@@ -15,6 +15,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "four-tickets",
+    title: "Four Tickets",
+    tagline: "Did employers aim for the H-1B wage cutoffs?",
+    period: "Dec 2026",
+    role: "Personal project",
+    description:
+      "In 2026 the H-1B visa lottery began giving higher wage levels more entries. This project uses public Labor Department filings to separate what employers changed from what the lottery does by itself.",
+    highlights: [
+      "Among offers above the level their job requires, the share just over a wage cutoff rose from 14.7% to 23.0% (+8.3 points, 95% interval 5.7 to 11.4)",
+      "That's only about 2% of likely lottery filings. The lottery itself explains most of the wider shift toward higher wage levels",
+      "The plan was written before the 2026 results were opened, and comparison groups like universities and visa extensions showed no clear jump",
+    ],
+    links: [
+      { label: "Live site", href: "https://raaooddee.github.io/four-tickets/" },
+      { label: "Code", href: "https://github.com/Raaooddee/four-tickets" },
+      { label: "Report", href: "https://github.com/Raaooddee/four-tickets/blob/main/REPORT.md" },
+    ],
+    skills: ["Python", "SQL", "DuckDB", "pandas", "NumPy", "Causal inference", "Bootstrap", "Simulation"],
+    image: "/four-tickets-screenshot.png",
+  },
+  {
     id: "information-gap",
     title: "The Information Gap",
     tagline: "How close can free data get to the betting market?",
