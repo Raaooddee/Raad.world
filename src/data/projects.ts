@@ -15,6 +15,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "the-pass",
+    title: "The Pass He Didn't See",
+    tagline: "When should an AI say \"I can't see enough\"?",
+    period: "Dec 2026",
+    role: "Personal project",
+    description:
+      "A TV picture of a football match hides some players and blurs where the rest are. This project turns the picture into a map, finds the best pass, and tests how often that answer can be trusted. You can drag the players and watch it change.",
+    highlights: [
+      "From a simulated TV view, the best pass matched the full-pitch answer only 41% of the time (95% interval 38% to 43%) on 2,006 passes",
+      "Letting the AI refuse raised that to 75%, but it then answers only 18% of passes. That missed the bar I set in advance",
+      "Places players within 0.51 m (median) on matches it had never seen. The ball is still the weak spot, so one tap is usually needed",
+    ],
+    links: [
+      { label: "Live site", href: "https://raaooddee.github.io/the-pass-he-didnt-see/" },
+      { label: "Code", href: "https://github.com/Raaooddee/the-pass-he-didnt-see" },
+      { label: "Report", href: "https://github.com/Raaooddee/the-pass-he-didnt-see/blob/main/REPORT.md" },
+    ],
+    skills: ["Python", "PyTorch", "YOLO", "OpenCV", "scikit-learn", "NumPy", "pandas", "JavaScript", "GitHub Actions"],
+    image: "/the-pass-screenshot.png",
+  },
+  {
     id: "four-tickets",
     title: "Four Tickets",
     tagline: "Did employers aim for the H-1B wage cutoffs?",
